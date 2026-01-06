@@ -1,0 +1,43 @@
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
+public class ImageLoader extends Application {
+
+	@Override
+	public void start(Stage primaryStage) throws Exception {
+		
+		StackPane root = new StackPane();
+		root.setPadding(new Insets(15));
+		
+		/* Not using class loader */
+//		ImageView imageView = new ImageView(new Image("file:res/images/homestay.jpg"));
+//		ImageView imageView = new ImageView(new Image("/images/homestay.jpg")); // No need to add file:res if we had it(path) in build path
+		
+		/* Using class loader */
+		 // Adding System path so when there is path changed, the computer would be able to read file w/o problem
+		String image_path = ClassLoader.getSystemResource("images/homestay.jpg").toString();
+		
+		ImageView imageView = new ImageView(new Image(image_path));
+		
+		imageView.setPreserveRatio(true);
+		imageView.setFitWidth(1000);
+		
+		root.getChildren().add(imageView);
+		
+		Scene scene = new Scene(root);
+		
+		primaryStage.setScene(scene);
+		primaryStage.setTitle("Image Loader");
+		primaryStage.show();
+	}
+	
+	public static void main(String [] args) {
+		launch(args);
+	}
+
+}
